@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Multivariate Lab · Ciencias del Mar</title>
+  <title>Multivariate Lab </title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -380,7 +380,7 @@
         title: 'Multivariate Lab · Ciencias del Mar',
         subtitle: 'Basado en material docente del Prof. Jose Zubcoff (Universidad de Alicante) · Licencia CC BY-SA 4.0',
         btnCheatsheet: 'Guía Rápida / Chuleta',
-        allBlocks: 'Todo el curso (32)',
+        allBlocks: 'Todo el curso (31)',
         blocks: [
           { id: 0, short: 'Bloque 1 · Pre-tratamiento', full: 'Bloque 1: Pre-tratamiento y Distancias' },
           { id: 1, short: 'Bloque 2 · Selección Técnica', full: 'Bloque 2: Selección de Técnica Multivariante' },
@@ -425,7 +425,7 @@
               <li><strong>Matriz de datos ("tidy"):</strong> Filas = observaciones/muestras; Columnas = variables/especies.</li>
               <li><strong>Filtrado previo:</strong> Excluir especies muy raras (salvo si el objetivo específico es estudiar especies raras) u outliers anómalos.</li>
               <li><strong>Transformación (antes de distancias):</strong> Raíz cuadrada, doble raíz o log(x+1) para suavizar el peso de especies muy dominantes.</li>
-              <li><strong>Estandarización por muestra vs. Normalización (Tipificación Z-score):</strong>
+              <li><strong>Estandarización por muestra vs. Normalización (Normalización (tipificación)):</strong>
                 <div class="mt-1.5 space-y-2 text-slate-600 bg-white/80 p-2.5 rounded-lg border border-sky-200/80">
                   <div>
                     <strong class="text-ocean">A) Estandarizar por muestra (por filas, suma = 1 o 100%):</strong> Divide cada especie entre el total capturado en esa muestra (abundancia relativa).
@@ -528,7 +528,7 @@
         title: 'Multivariate Lab · Marine Sciences',
         subtitle: 'Based on teaching materials by Prof. Jose Zubcoff (University of Alicante) · CC BY-SA 4.0 License',
         btnCheatsheet: 'Quick Guide / Cheat Sheet',
-        allBlocks: 'Full Course (32)',
+        allBlocks: 'Full Course (31)',
         blocks: [
           { id: 0, short: 'Block 1 · Pre-treatment', full: 'Block 1: Data Pre-treatment & Distances' },
           { id: 1, short: 'Block 2 · Method Selection', full: 'Block 2: Multivariate Technique Selection' },
@@ -685,30 +685,30 @@
         id: 'b1_q1',
         block: 0,
         es: {
-          question: 'Se midieron 10 variables fisicoquímicas en 50 estaciones oceanográficas: temperatura (°C), salinidad (psu), oxígeno disuelto (mg/L), pH y nutrientes (µmol/L). Sus unidades y rangos difieren enormemente y se desea aplicar un PCA sin que una variable domine por su magnitud numérica. ¿Qué pre-tratamiento es indispensable?',
-          hint: 'En un PCA, si las variables tienen unidades heterogéneas, debes igualar su media a 0 y su varianza a 1.',
+          question: 'Se midieron 10 variables fisicoquímicas en 50 estaciones oceanográficas: temperatura (°C), salinidad (psu), oxígeno disuelto (mg/L), pH y nutrientes (µmol/L). Sus unidades y rangos difieren enormemente. Parte 1: ¿Cuál es el test/método indicado para analizar variables ambientales, estructurales o socioeconómicas (que no son una comunidad de especies)? Parte 2: ¿Qué pre-tratamiento es indispensable —Normalizar (tipificar) o Estandarizar—, y hace falta transformar o calcular una matriz de distancias ecológicas?',
+          hint: 'Recuerda: PCA no requiere matriz de distancias ecológicas (usa matriz de correlaciones/covarianzas) y cuando las variables tienen unidades distintas (°C, psu, mg/L, µmol/L) se aplica Normalización (tipificación).',
           options: [
-            { text: 'Normalizar / Tipificar (Z-score: restar la media y dividir por la desviación típica)', correct: true, errorReason: '' },
-            { text: 'Transformar con raíz cuadrada o logaritmo', correct: false, errorReason: 'La raíz cuadrada o el logaritmo suavizan la asimetría dentro de una misma escala (como conteos de especies), pero no eliminan las diferencias de unidades entre °C, mg/L y µmol/L.' },
-            { text: 'Transformar a presencia/ausencia (1/0)', correct: false, errorReason: 'Convertir variables fisicoquímicas continuas a presencia/ausencia destruiría toda la información cuantitativa de los gradientes ambientales.' },
-            { text: 'Dejar los datos brutos sin procesar porque el PCA estandariza automáticamente', correct: false, errorReason: 'Si ejecutas un PCA sobre la matriz de covarianzas sin tipificar previamente, las variables con mayor varianza numérica (ej. nutrientes de 0 a 500) monopolizarán el primer componente.' }
+            { text: 'PCA; es indispensable Normalizar (tipificar) porque hay unidades distintas; no requiere matriz de distancias ecológicas ni transformación obligatoria (salvo fuerte asimetría)', correct: true, errorReason: '' },
+            { text: 'PCA; es indispensable Estandarizar por muestra y calcular previamente la disimilitud de Bray-Curtis', correct: false, errorReason: 'Estandarizar se usa cuando todas las variables miden lo mismo (ej. biomasa o abundancia) con esfuerzos de muestreo no comparables (transectos de 50 m vs. 100 m), y PCA no utiliza Bray-Curtis.' },
+            { text: 'nMDS; hay que transformar con raíz cuadrada y aplicar Estandarización por muestra', correct: false, errorReason: 'El nMDS y la transformación/Bray-Curtis están pensados para matrices de comunidades de especies, no para variables ambientales, estructurales o socioeconómicas heterogéneas.' },
+            { text: 'PerMANOVA; hay que convertir las variables continuas a presencia/ausencia (1/0)', correct: false, errorReason: 'Convertir variables fisicoquímicas continuas a presencia/ausencia destruiría toda la información cuantitativa de los gradientes ambientales.' }
           ],
-          justification: 'Al tipificar/normalizar por Z-score (restando la media de cada columna y dividiendo por su desviación típica), todas las variables pasan a tener media = 0 y desviación estándar = 1, eliminando las unidades físicas (°C, psu, mg/L, µmol/L) y evitando que las variables con rangos numéricos mayores dominen el PCA.',
-          tip: 'Z-score (por columnas: media = 0, sd = 1) = iguala escalas/unidades en variables ambientales o morfométricas (Tª, salinidad, nutrientes, tallas). Estandarizar por muestra (por filas: suma = 100%) = corrige distinto esfuerzo de muestreo.',
-          related: 'En la literatura anglosajona (R/PRIMER), Z-score se denomina "standardize", mientras que en ecología marina conviene distinguirlo claramente de la estandarización por total de muestra (abundancia relativa).'
+          justification: 'Parte 1: Para variables ambientales, estructurales o socioeconómicas (que no representan una comunidad de especies), el método indicado es el PCA (Análisis de Componentes Principales), y NO requiere calcular una matriz de distancias ecológicas como Bray-Curtis (trabaja sobre correlaciones/covarianzas preservando implícitamente la distancia Euclídea). Parte 2: Es indispensable Normalizar (tipificar: media = 0, sd = 1) porque las variables tienen unidades distintas (°C, psu, mg/L, µmol/L). Se descarta Estandarizar (reservada para la misma magnitud con muestreos no comparables). La transformación no es obligatoria en PCA, salvo que alguna variable presente una fuerte asimetría que convenga linealizar.',
+          tip: 'Variables ambientales/estructurales/socioeconómicas → PCA (sin Bray-Curtis) + Normalizar (tipificar) si hay unidades distintas. Misma magnitud con distinto esfuerzo (50 m vs. 100 m) → Estandarizar.',
+          related: 'Distinción clave: Normalizar (tipificar) = columnas (media 0, sd 1, distintas unidades). Estandarizar = filas (abundancia relativa, distinto esfuerzo de muestreo).'
         },
         en: {
-          question: 'Ten physicochemical variables were measured across 50 oceanographic stations: temperature (°C), salinity (psu), dissolved oxygen (mg/L), pH, and nutrients (µmol/L). Their units and ranges differ vastly, and a PCA is planned without letting large numerical scales dominate. Which pre-treatment is essential?',
-          hint: 'In PCA, when variables have heterogeneous units, you must set their mean to 0 and variance to 1.',
+          question: 'Ten physicochemical variables were measured across 50 oceanographic stations: temperature (°C), salinity (psu), dissolved oxygen (mg/L), pH, and nutrients (µmol/L). Their units and ranges differ vastly. Part 1: Which method is suited for environmental, structural, or socioeconomic variables (not a species community)? Part 2: Which pre-treatment is essential—Normalize (Z-score) or Standardize—and are transformation or an ecological distance matrix required?',
+          hint: 'Recall: PCA does not require an ecological distance matrix (it uses correlation/covariance matrices), and when variables have different units (°C, psu, mg/L, µmol/L) you apply Normalization (Z-score).',
           options: [
-            { text: 'Normalize / Z-score standardize (subtract mean and divide by standard deviation)', correct: true, errorReason: '' },
-            { text: 'Square-root or log transformation', correct: false, errorReason: 'Square-root or log transforms reduce skewness within a common scale (like species counts), but they do not remove unit differences between °C, mg/L, and µmol/L.' },
-            { text: 'Presence/absence (1/0) transformation', correct: false, errorReason: 'Converting continuous physicochemical measurements to binary presence/absence destroys all quantitative gradient information.' },
-            { text: 'Leave raw data unprocessed because PCA automatically equalizes scales', correct: false, errorReason: 'Running PCA on a covariance matrix without prior Z-score scaling causes variables with large raw variance (e.g., 0–500 µmol/L) to monopolize PC1.' }
+            { text: 'PCA; Normalization (Z-score) is essential due to different units; no ecological distance matrix or mandatory transformation is required (unless strongly skewed)', correct: true, errorReason: '' },
+            { text: 'PCA; Sample Standardization is essential and Bray-Curtis dissimilarity must be computed beforehand', correct: false, errorReason: 'Standardization is used when variables measure the same quantity (e.g., biomass or counts) with unequal sampling effort (50 m vs. 100 m transects), and PCA does not use Bray-Curtis.' },
+            { text: 'nMDS; apply square-root transformation and sample Standardization', correct: false, errorReason: 'nMDS with transformation/Bray-Curtis is designed for species community matrices, not heterogeneous environmental, structural, or socioeconomic variables.' },
+            { text: 'PerMANOVA; convert continuous variables to presence/absence (1/0)', correct: false, errorReason: 'Converting continuous physicochemical measurements to binary presence/absence destroys all quantitative gradient information.' }
           ],
-          justification: 'Z-score normalization (subtracting each column’s mean and dividing by its standard deviation) transforms every variable to mean = 0 and SD = 1, removing physical units (°C, psu, mg/L, µmol/L) so variables with wide numerical ranges do not dominate PCA.',
-          tip: 'Z-score (column-wise: mean = 0, SD = 1) = equalizes units/scales in environmental or morphometric traits. Sample standardization (row-wise: sum = 100%) = corrects unequal sampling effort.',
-          related: 'In R/PRIMER terminology, Z-score scaling is often called "standardize", so always specify whether scaling is column-wise (Z-score) or row-wise (sample total).'
+          justification: 'Part 1: For environmental, structural, or socioeconomic variables (not a species community), PCA (Principal Component Analysis) is the appropriate method, and it does NOT require computing an ecological distance matrix like Bray-Curtis (it operates on correlation/covariance matrices, implicitly preserving Euclidean distance). Part 2: Normalization (Z-score: mean = 0, SD = 1) is essential because units differ (°C, psu, mg/L, µmol/L). Standardization is ruled out (used for the same quantity under unequal sampling effort). Transformation is not mandatory in PCA unless a variable is strongly skewed.',
+          tip: 'Environmental/structural/socioeconomic variables → PCA (no Bray-Curtis) + Normalize (Z-score) for different units. Same quantity with unequal effort (50 m vs. 100 m) → Standardize.',
+          related: 'Key distinction: Normalize (Z-score) = column-wise (mean 0, SD 1, different units). Standardize = row-wise (relative abundance, unequal sampling effort).'
         }
       },
       {
@@ -719,7 +719,7 @@
           hint: 'Necesitas expresar cada especie como proporción o porcentaje respecto al total capturado en cada muestra.',
           options: [
             { text: 'Estandarizar por muestra (dividir cada valor por el total de su muestra)', correct: true, errorReason: '' },
-            { text: 'Normalizar por Z-score cada especie', correct: false, errorReason: 'Tipificar cada especie (media 0, sd 1) asignaría el mismo peso a especies muy raras que a las dominantes, y no corrige directamente el distinto volumen/distancia de arrastre por fila.' },
+            { text: 'Normalizar (tipificar) cada especie', correct: false, errorReason: 'Tipificar cada especie (media 0, sd 1) asignaría el mismo peso a especies muy raras que a las dominantes, y no corrige directamente el distinto volumen/distancia de arrastre por fila.' },
             { text: 'Aplicar transformación logarítmica sin corregir el esfuerzo', correct: false, errorReason: 'El logaritmo suaviza valores altos, pero un lance de 800 m seguirá teniendo sistemáticamente más individuos totales que uno de 200 m.' },
             { text: 'Calcular directamente la distancia Euclídea sobre los conteos brutos', correct: false, errorReason: 'La distancia Euclídea sobre conteos brutos con distinto esfuerzo agruparía las muestras por tamaño de lance (200 m vs. 800 m) y no por composición biológica.' }
           ],
@@ -732,7 +732,7 @@
           hint: 'You need to express each species as a proportion or relative contribution of its sample total.',
           options: [
             { text: 'Standardize by sample (divide each value by the sample total)', correct: true, errorReason: '' },
-            { text: 'Z-score normalize each species across stations', correct: false, errorReason: 'Z-scoring each species gives rare species the same variance as dominant ones and does not directly correct for unequal tow lengths per row.' },
+            { text: 'Normalize (Z-score) each species across stations', correct: false, errorReason: 'Z-scoring each species gives rare species the same variance as dominant ones and does not directly correct for unequal tow lengths per row.' },
             { text: 'Apply a log transformation without adjusting for effort', correct: false, errorReason: 'Log transformation downweights high counts, but an 800 m tow will still systematically contain higher total abundances than a 200 m tow.' },
             { text: 'Compute Euclidean distance directly on raw counts', correct: false, errorReason: 'Euclidean distance on unstandardized counts would group stations by tow length (200 m vs. 800 m) rather than biological composition.' }
           ],
@@ -869,12 +869,12 @@
           hint: 'Buscas llevar el mínimo de cada variable a 0 y su máximo a 1 mediante (x - min) / (max - min).',
           options: [
             { text: 'Normalización min-max (escalado al rango [0, 1])', correct: true, errorReason: '' },
-            { text: 'Tipificación Z-score', correct: false, errorReason: 'La tipificación Z-score centra los datos en media 0 y desviación estándar 1 (generando valores positivos y negativos), no los acota al intervalo [0, 1].' },
+            { text: 'Normalización (tipificación)', correct: false, errorReason: 'La tipificación Z-score centra los datos en media 0 y desviación estándar 1 (generando valores positivos y negativos), no los acota al intervalo [0, 1].' },
             { text: 'Transformación raíz cuarta', correct: false, errorReason: 'La raíz cuarta comprime valores altos, pero ambos indicadores seguirían teniendo máximos y rangos numéricos completamente distintos.' },
             { text: 'Estandarización por fila (dividir por el total de la estación)', correct: false, errorReason: 'Dividir por el total de la fila mezclaría variables con unidades incompatibles (eutrofización + diversidad) en un mismo denominador sin sentido físico.' }
           ],
           justification: 'La normalización min-max reescala linealmente cada variable al rango exacto [0, 1] mediante (x − min)/(max − min), permitiendo combinar indicadores con rangos originales muy distintos en un mismo intervalo acotado sin centrar en la media.',
-          tip: 'Acotar variables al intervalo exacto [0, 1] → Normalización min-max; centrar en media = 0 y sd = 1 → Tipificación Z-score.',
+          tip: 'Acotar variables al intervalo exacto [0, 1] → Normalización min-max; centrar en media = 0 y sd = 1 → Normalización (tipificación).',
           related: 'Ten en cuenta que la normalización min-max es sensible a valores extremos (outliers), ya que el máximo y el mínimo fijan los extremos 0 y 1.'
         },
         en: {
@@ -969,7 +969,7 @@
           ],
           justification: 'El PCA transforma variables cuantitativas correlacionadas (previamente tipificadas) en componentes principales ortogonales que maximizan la varianza explicada y permiten interpretar qué variables impulsan cada eje mediante vectores y contribuciones.',
           tip: 'Variables continuas correlacionadas + Reducción dimensional con ejes interpretables → PCA.',
-          related: 'Tipificar por Z-score (por columnas: media = 0, sd = 1) iguala las unidades (cm, mm, g, µg/g), a diferencia de estandarizar por muestra (por filas), que solo se usa para corregir distinto esfuerzo de muestreo en conteos.'
+          related: 'Normalizar (tipificar) (por columnas: media = 0, sd = 1) iguala las unidades (cm, mm, g, µg/g), a diferencia de estandarizar por muestra (por filas), que solo se usa para corregir distinto esfuerzo de muestreo en conteos.'
         },
         en: {
           question: 'Twelve continuous morphometric and physiological traits (leaf length, width, dry weight, chlorophyll-a, carotenoids, etc.) were measured on 150 Posidonia oceanica shoots. Many traits are strongly correlated, and you want to reduce dimensionality into 2 interpretable linear axes summarizing main gradients. Which analysis is best?',
@@ -989,7 +989,7 @@
         id: 'b2_q3',
         block: 1,
         es: {
-          question: 'Se muestrearon 50 cuadrantes en fondos de fango y 50 en fondos de arena, registrando la cobertura (%) de 15 especies sésiles. No hay un diseño factorial complejo ni contraste formal; el objetivo es explorar de forma no paramétrica si las muestras forman agrupaciones naturales en un mapa bidimensional según su similitud ecológica. ¿Qué combinación encaja mejor?',
+          question: 'Se muestrearon 50 cuadrantes en fondos de fango y 50 en fondos de arena, registrando la cobertura (%) de 15 especies sésiles. Se quiere ver en un gráfico si hay algún patrón de agrupación natural o de similitud ecológica entre las muestras. ¿Qué combinación encaja mejor?',
           hint: 'Buscas ordenación no paramétrica basada en rangos de disimilitud y segmentación visual de grupos.',
           options: [
             { text: 'nMDS y Clustering jerárquico (sobre Bray-Curtis)', correct: true, errorReason: '' },
@@ -1002,7 +1002,7 @@
           related: 'Si todos los cuadrantes tienen exactamente el mismo tamaño (ej. 0,5 m²) y se midió cobertura %, no hace falta estandarizar por muestra (a diferencia de cuando se comparan cuadrantes de 0,25 m² vs. 1 m² o arrastres de distinta duración).'
         },
         en: {
-          question: 'Fifty quadrats were sampled on muddy bottoms and 50 on sandy bottoms, recording percentage cover of 15 sessile species. Without imposing a formal hypothesis test, the goal is to non-parametrically explore whether samples form natural clusters in a 2D map based on ecological similarity. Which combination fits best?',
+          question: 'Fifty quadrats were sampled on muddy bottoms and 50 on sandy bottoms, recording percentage cover of 15 sessile species. The goal is to see on a plot whether there is any natural grouping pattern or ecological similarity among the samples. Which combination fits best?',
           hint: 'You want rank-based non-parametric ordination and visual group segmentation.',
           options: [
             { text: 'nMDS and Hierarchical Clustering (on Bray-Curtis)', correct: true, errorReason: '' },
@@ -1049,7 +1049,7 @@
         id: 'b2_q5',
         block: 1,
         es: {
-          question: 'Se registró la tasa de filtración y otros 5 rasgos funcionales continuos (6 variables en total) en mejillones cultivados en 3 salinidades distintas, con 4 acuarios independientes por salinidad y 5 individuos por acuario. Se quiere testar si el perfil multivariante de rasgos difiere entre salinidades respetando el anidamiento Acuario(Salinidad). ¿Qué análisis usarías?',
+          question: 'Se registró la tasa de filtración y otros 5 rasgos funcionales continuos (6 variables en total) en mejillones cultivados en 3 salinidades distintas, con 4 acuarios independientes por salinidad y 5 individuos por acuario. Se quiere comprobar si hay un patrón en la comunidad (en su perfil multivariante de rasgos) explicado por la salinidad, respetando el anidamiento Acuario(Salinidad). ¿Qué análisis usarías?',
           hint: 'Respuesta multivariante (6 rasgos) + diseño experimental jerárquico con factor aleatorio anidado.',
           options: [
             { text: 'PerMANOVA (sobre matriz de distancia Euclídea tras tipificar los 6 rasgos)', correct: true, errorReason: '' },
@@ -1062,7 +1062,7 @@
           related: 'En el diseño Acuario(Salinidad), Acuario es un factor aleatorio anidado: nunca se somete a pruebas a posteriori (pair-wise), sino que solo se evalúa su p-valor global para comprobar si capturó variabilidad entre acuarios y evitó la pseudorreplicación de los 5 mejillones.'
         },
         en: {
-          question: 'Filtration rate and 5 other continuous functional traits (6 variables total) were measured in mussels reared under 3 salinities, with 4 independent tanks per salinity and 5 individuals per tank. You want to test whether the multivariate trait profile differs among salinities while accounting for Tank(Salinity) nesting. Which analysis should you use?',
+          question: 'Filtration rate and 5 other continuous functional traits (6 variables total) were measured in mussels reared under 3 salinities, with 4 independent tanks per salinity and 5 individuals per tank. You want to check whether there is a pattern in the community (its multivariate trait profile) explained by salinity, while accounting for Tank(Salinity) nesting. Which analysis should you use?',
           hint: 'Multivariate response (6 traits) + hierarchical experimental design with a nested random factor.',
           options: [
             { text: 'PerMANOVA (on a Euclidean distance matrix after Z-scoring the 6 traits)', correct: true, errorReason: '' },
@@ -1073,36 +1073,6 @@
           justification: 'PerMANOVA operates on any distance matrix (including Euclidean distance on Z-scored continuous variables) and accommodates complex designs with fixed and nested random factors such as Tank(Salinity).',
           tip: 'PerMANOVA is not restricted to Bray-Curtis species counts: it also tests continuous morphometric/physiological traits via Z-scored Euclidean distance.',
           related: 'In a Tank(Salinity) design, Tank is a nested random factor: it is never subjected to a posteriori pairwise tests—only its global p-value is checked to see if it captured tank-to-tank variability and prevented pseudoreplication of the 5 mussels.'
-        }
-      },
-      {
-        id: 'b2_q6',
-        block: 1,
-        es: {
-          question: 'Dispones de 22 variables oceanográficas y sedimentarias altamente colineales medidas en 120 estaciones. Antes de ajustar una regresión lineal múltiple para explicar la biomasa de macrofauna, quieres eliminar la colinealidad y resumir los predictores en 2 o 3 variables ortogonales independientes. ¿Qué técnica previa debes aplicar?',
-          hint: 'Necesitas combinaciones lineales no correlacionadas (perpendiculares) que capturen la mayor parte de la inercia ambiental.',
-          options: [
-            { text: 'PCA sobre las variables ambientales tipificadas', correct: true, errorReason: '' },
-            { text: 'nMDS sobre las variables ambientales', correct: false, errorReason: 'Los ejes del nMDS no son combinaciones lineales ortogonales de las variables originales ni están pensados como predictores paramétricos en una regresión.' },
-            { text: 'PerMANOVA', correct: false, errorReason: 'PerMANOVA es un contraste de hipótesis, no una técnica de reducción de dimensionalidad ni de eliminación de colinealidad.' },
-            { text: 'Clustering jerárquico', correct: false, errorReason: 'El clustering clasifica estaciones en grupos discretos, pero no genera variables cuantitativas ortogonales que resuman los 22 predictores.' }
-          ],
-          justification: 'Como destaca el Prof. Zubcoff en sus notas finales de PCA, este análisis es un excelente complemento previo a la Regresión Múltiple: sus componentes principales son estrictamente ortogonales (correlación = 0) y permiten resumir decenas de predictores colineales en 2 o 3 ejes.',
-          tip: 'Eliminar colinealidad y reducir muchos predictores cuantitativos antes de una Regresión Múltiple → PCA previo.',
-          related: 'Verifica siempre que los primeros componentes seleccionados expliquen un porcentaje suficiente de la varianza total (regla orientativa ≥ 70%).'
-        },
-        en: {
-          question: 'You have 22 highly collinear oceanographic and sedimentary variables measured across 120 stations. Before fitting a multiple linear regression to explain macrofaunal biomass, you want to eliminate collinearity and summarize predictors into 2–3 independent orthogonal variables. Which preliminary technique should you apply?',
-          hint: 'You need uncorrelated (perpendicular) linear combinations capturing most of the environmental inertia.',
-          options: [
-            { text: 'PCA on the Z-score standardized environmental variables', correct: true, errorReason: '' },
-            { text: 'nMDS on the environmental variables', correct: false, errorReason: 'nMDS axes are not orthogonal linear combinations of the original variables and are not designed as parametric predictors in regression.' },
-            { text: 'PerMANOVA', correct: false, errorReason: 'PerMANOVA is a hypothesis test, not a dimensionality reduction or collinearity-removal method.' },
-            { text: 'Hierarchical Clustering', correct: false, errorReason: 'Clustering partitions stations into discrete groups rather than generating orthogonal quantitative variables summarizing the 22 predictors.' }
-          ],
-          justification: 'As highlighted in Prof. Zubcoff’s PCA notes, PCA is a classic preliminary step before Multiple Regression: principal components are strictly orthogonal (zero correlation), summarizing dozens of collinear predictors into 2–3 axes.',
-          tip: 'Remove collinearity and reduce many quantitative predictors before Multiple Regression → Preliminary PCA.',
-          related: 'Always verify that the retained principal components explain an adequate share of total variance (rule of thumb ≥ 70%).'
         }
       },
       {
